@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal for Glam Stories | Jetweb Labs</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cinzel for Luxury, Montserrat for Modernity -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;800&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'glam-champagne': '#F7E7CE',
+                        'glam-rose': '#C5999D',
+                        'glam-rose-dim': '#a87b7f',
+                        'glam-charcoal': '#333333',
+                        'glam-grey': '#F5F5F5',
+                    },
+                    fontFamily: {
+                        cinzel: ['"Cinzel"', 'serif'],
+                        montserrat: ['"Montserrat"', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        'luxury': '0.25em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* LUXURY AESTHETIC OVERRIDES */
+        body {
+            background-color: #FFFFFF;
+            color: #333333;
+            overflow-x: hidden;
+        }
+
+        /* Parallax Effect */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Smooth Reveal Animation */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar (Minimalist) */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5999D;
+        }
+
+        /* The UK Stamp Animation */
+        .stamp-spin {
+            animation: rotate 15s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Masonry Grid Fix */
+        .masonry-grid {
+            column-count: 1;
+        }
+        @media (min-width: 768px) {
+            .masonry-grid { column-count: 2; }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid { column-count: 3; }
+        }
+        .break-inside-avoid {
+            break-inside: avoid;
+        }
+
+        /* Button Hover Effects */
+        .btn-luxury {
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s;
+        }
+        .btn-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #333;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            z-index: -1;
+        }
+        .btn-luxury:hover::before {
+            transform: translateX(100%);
+        }
+        .btn-luxury:hover {
+            color: #fff;
+        }
+
+    </style>
+</head>
+<body class="font-montserrat selection:bg-glam-rose selection:text-white">
+
+    <!-- FLOATING NAV (Minimalist) -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-glam-champagne transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-cinzel font-bold text-glam-charcoal tracking-widest">
+                GLAM STORIES
+                <span class="text-[10px] block font-montserrat tracking-luxury text-glam-rose">BY GAURI BATRA</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-xs font-semibold tracking-widest uppercase">
+                <a href="#philosophy" class="hover:text-glam-rose transition">Philosophy</a>
+                <a href="#portfolio" class="hover:text-glam-rose transition">Portfolio</a>
+                <a href="#concierge" class="hover:text-glam-rose transition">Concierge</a>
+            </div>
+            <a href="#pricing" class="px-6 py-2 border border-glam-charcoal text-xs uppercase tracking-widest hover:bg-glam-charcoal hover:text-white transition duration-300">
+                Studio Access
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Editorial Style) -->
+    <header class="relative h-screen parallax flex items-center justify-center" style="background-image: url('https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?q=80&w=2574&auto=format&fit=crop');">
+        <div class="absolute inset-0 bg-white/20"></div> <!-- Light overlay for "Dewy" feel -->
+        
+        <div class="relative z-10 text-center px-6 reveal-on-scroll active">
+            <p class="text-glam-charcoal text-xs md:text-sm tracking-[0.4em] uppercase mb-4 font-semibold">The London Edit</p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-cinzel text-glam-charcoal font-medium mb-6 leading-tight">
+                Unfiltered<br> <span class="italic font-light text-glam-rose">Precision</span>
+            </h1>
+            <p class="max-w-md mx-auto text-glam-charcoal/80 mb-10 font-light leading-relaxed">
+                UK-Trained Artistry. Distinctly Minimalist. <br>For the bride who doesn't need to hide.
+            </p>
+            
+            <a href="#portfolio" class="btn-luxury inline-block border border-glam-charcoal px-10 py-4 text-sm tracking-luxury uppercase bg-white">
+                View The Collection
+            </a>
+        </div>
+
+        <!-- UK Badge Absolute -->
+        <div class="absolute bottom-10 right-10 hidden md:block">
+            <div class="relative w-32 h-32 flex items-center justify-center">
+                <svg class="stamp-spin w-full h-full absolute top-0 left-0" viewBox="0 0 100 100">
+                    <path id="curve" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+                    <text class="text-[9px] uppercase font-bold tracking-widest fill-glam-charcoal">
+                        <textPath href="#curve">
+                             • Certified in London • International Standard
+                        </textPath>
+                    </text>
+                </svg>
+                <span class="font-cinzel text-2xl font-bold text-glam-rose">GB</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 2: THE PROBLEM (Editorial Layout) -->
+    <section id="philosophy" class="py-24 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <!-- Image -->
+                <div class="w-full md:w-1/2 relative reveal-on-scroll">
+                    <div class="aspect-[3/4] overflow-hidden bg-gray-200 relative">
+                        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Makeup Detail" class="object-cover w-full h-full hover:scale-105 transition duration-1000 ease-out">
+                        
+                        <!-- Floating Card -->
+                        <div class="absolute -bottom-6 -right-6 w-48 bg-white p-6 shadow-xl border border-glam-champagne hidden md:block">
+                            <p class="font-cinzel text-2xl text-glam-rose">"Skin"</p>
+                            <p class="text-xs text-gray-500 mt-1">first, paint second.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text -->
+                <div class="w-full md:w-1/2 reveal-on-scroll delay-200">
+                    <span class="text-glam-rose text-xs tracking-luxury uppercase font-bold">The Philosophy</span>
+                    <h2 class="text-4xl font-cinzel text-glam-charcoal mt-4 mb-8 leading-snug">
+                        Generic Portfolios Blend In.<br>
+                        <span class="bg-glam-champagne/30 px-2 italic">Your Brand Should Float.</span>
+                    </h2>
+                    
+                    <div class="space-y-8">
+                        <div class="flex gap-4">
+                            <div class="mt-1 text-gray-300 text-xl">01</div>
+                            <div>
+                                <h4 class="font-cinzel font-bold text-lg">The "Cakey" Standard</h4>
+                                <p class="text-sm text-gray-500 leading-relaxed mt-2">Most websites are cluttered, loud, and cheapen the artistry. They scream "Booking Agent" instead of "Artist."</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="mt-1 text-glam-rose text-xl">02</div>
+                            <div>
+                                <h4 class="font-cinzel font-bold text-lg">The Glam Stories Standard</h4>
+                                <p class="text-sm text-gray-500 leading-relaxed mt-2">A digital studio that mirrors your technique: clean, breathable, and undeniably expensive. We don't just show photos; we curate a mood.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: THE SIGNATURE DEMO (Masonry Gallery) -->
+    <section id="portfolio" class="py-24 bg-glam-grey">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h3 class="text-3xl font-cinzel">The Curated Collection</h3>
+                <p class="text-gray-500 text-xs tracking-widest mt-3 uppercase">Signature Dewy Finish • High Fashion • Bridal</p>
+            </div>
+
+            <!-- MASONRY GRID -->
+            <div class="masonry-grid gap-4 space-y-4">
+                
+                <!-- Item 1 -->
+                <div class="break-inside-avoid relative group cursor-pointer reveal-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1457972729786-0411a3b2b626?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-auto grayscale group-hover:grayscale-0 transition duration-700">
+                    <div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                        <span class="bg-white px-4 py-2 font-cinzel text-xs tracking-widest">View Look</span>
+                    </div>
+                </div>
+
+                <!-- Item 2 (Text Block) -->
+                <div class="break-inside-avoid bg-white p-8 text-center flex flex-col justify-center items-center h-64 border border-glam-champagne reveal-on-scroll delay-100">
+                    <i class="fas fa-quote-left text-glam-rose mb-4 text-2xl"></i>
+                    <p class="font-cinzel text-lg italic text-gray-700">"She didn't change my face. She revealed it."</p>
+                    <span class="text-[10px] uppercase tracking-widest mt-4 text-gray-400">— Alya, London Bride</span>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="break-inside-avoid relative group cursor-pointer reveal-on-scroll delay-150">
+                    <img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-auto grayscale group-hover:grayscale-0 transition duration-700">
+                </div>
+
+                <!-- Item 4 -->
+                <div class="break-inside-avoid relative group cursor-pointer reveal-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1621786040645-e0d86e58b819?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-auto grayscale group-hover:grayscale-0 transition duration-700">
+                </div>
+
+                <!-- Item 5 (Interactive Badge) -->
+                <div class="break-inside-avoid bg-glam-rose text-white p-8 text-center flex flex-col justify-center items-center reveal-on-scroll">
+                    <h4 class="font-cinzel text-xl mb-2">UK Trained</h4>
+                    <p class="text-xs font-montserrat leading-relaxed opacity-80">Bringing international hygiene standards and color theory to Indian skin tones.</p>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="break-inside-avoid relative group cursor-pointer reveal-on-scroll delay-100">
+                    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-auto grayscale group-hover:grayscale-0 transition duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: CONCIERGE BOOKING (Simulated) -->
+    <section id="concierge" class="py-24 bg-white relative">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-glam-champagne/20 hidden md:block"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row gap-16">
+                
+                <div class="w-full md:w-1/3 pt-12">
+                    <span class="text-glam-rose text-xs tracking-luxury uppercase font-bold">The Experience</span>
+                    <h3 class="text-4xl font-cinzel mt-4 mb-6">Concierge Booking</h3>
+                    <p class="text-gray-500 mb-8 font-light">We don't do "transactions." We do consultations. Use this digital concierge to check Gauri's availability and request a callback.</p>
+                    
+                    <div class="flex items-center gap-4 text-sm text-gray-600">
+                        <div class="w-10 h-10 rounded-full border border-glam-rose flex items-center justify-center text-glam-rose">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold font-cinzel">Priority Line</p>
+                            <p class="text-xs">+91 98XXX XXXXX</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Form -->
+                <div class="w-full md:w-2/3">
+                    <div class="bg-white border border-gray-100 shadow-[0_20px_50px_rgba(0,0,0,0.05)] p-8 md:p-12 relative">
+                        <!-- Step Indicator -->
+                        <div class="flex justify-between mb-8 text-[10px] uppercase tracking-widest text-gray-400 border-b pb-4">
+                            <span class="text-glam-rose font-bold">01. Details</span>
+                            <span>02. Vision</span>
+                            <span>03. Confirm</span>
+                        </div>
+
+                        <form id="concierge-form" onsubmit="event.preventDefault(); simulateConcierge();">
+                            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                                <div class="group">
+                                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 group-focus-within:text-glam-rose transition">Event Date</label>
+                                    <input type="date" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-glam-rose font-cinzel text-lg bg-transparent transition">
+                                </div>
+                                <div class="group">
+                                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 group-focus-within:text-glam-rose transition">Occasion</label>
+                                    <select class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-glam-rose font-cinzel text-lg bg-transparent transition">
+                                        <option>Bridal Ceremony</option>
+                                        <option>Reception Gala</option>
+                                        <option>Editorial Shoot</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="group mb-8">
+                                <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 group-focus-within:text-glam-rose transition">Tell us your vision (Optional)</label>
+                                <textarea class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-glam-rose font-montserrat text-sm h-20 bg-transparent transition resize-none" placeholder="E.g., I love the dewy skin look you did for..."></textarea>
+                            </div>
+
+                            <button class="w-full bg-glam-charcoal text-white py-4 text-xs uppercase tracking-luxury hover:bg-glam-rose transition duration-500">
+                                Request Consultation
+                            </button>
+                        </form>
+
+                        <!-- Success Overlay -->
+                        <div id="concierge-success" class="absolute inset-0 bg-white flex flex-col items-center justify-center text-center hidden p-8">
+                            <div class="w-16 h-16 border border-glam-rose rounded-full flex items-center justify-center mb-6 animate-bounce">
+                                <i class="fas fa-check text-glam-rose"></i>
+                            </div>
+                            <h4 class="text-2xl font-cinzel mb-2">Request Received</h4>
+                            <p class="text-sm text-gray-500 max-w-xs">Gauri's team will review your date and contact you within 4 hours via WhatsApp.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: PRICING (FOMO & Value) -->
+    <section id="pricing" class="py-24 bg-glam-charcoal text-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-gray-700 pb-8">
+                <div>
+                    <h2 class="text-4xl font-cinzel">Studio Investment</h2>
+                    <p class="text-gray-400 mt-2 text-sm font-light">Elevate your digital presence. Exclusive launch pricing.</p>
+                </div>
+                <div class="mt-8 md:mt-0 text-right">
+                    <p class="text-glam-rose text-xs tracking-widest uppercase mb-1">Offer Expires In</p>
+                    <div class="font-cinzel text-3xl" id="countdown">04 : 12 : 33</div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Tier 1 -->
+                <div class="border border-white/10 p-8 hover:border-glam-rose/50 transition duration-500 group">
+                    <h3 class="font-cinzel text-xl text-gray-400 group-hover:text-white transition">The Portfolio</h3>
+                    <div class="mt-4 mb-6">
+                        <span class="text-2xl font-montserrat text-white">₹3,999</span>
+                        <span class="text-sm text-gray-500 line-through ml-2">₹12,000</span>
+                    </div>
+                    <ul class="space-y-4 text-sm text-gray-400 font-light mb-8">
+                        <li>• Single Page "Lookbook"</li>
+                        <li>• WhatsApp Integration</li>
+                        <li>• Basic Hosting</li>
+                    </ul>
+                    <button class="text-xs uppercase tracking-widest border-b border-white/30 pb-1 hover:text-glam-rose hover:border-glam-rose transition">Select Basic</button>
+                </div>
+
+                <!-- Tier 2 (Focus) -->
+                <div class="bg-white text-glam-charcoal p-8 relative transform md:-translate-y-8">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-glam-rose"></div>
+                    <div class="flex justify-between items-start">
+                        <h3 class="font-cinzel text-xl font-bold">Signature Studio</h3>
+                        <span class="bg-glam-rose text-white text-[10px] uppercase px-2 py-1 tracking-widest">Best Value</span>
+                    </div>
+                    <div class="mt-4 mb-6">
+                        <span class="text-4xl font-montserrat font-bold">₹7,999</span>
+                        <span class="text-sm text-gray-400 line-through ml-2">₹25,000</span>
+                    </div>
+                    <p class="text-xs text-glam-rose mb-6">Includes "Concierge Booking System" seen above.</p>
+                    <ul class="space-y-4 text-sm text-gray-600 font-medium mb-8">
+                        <li>• Everything in Portfolio</li>
+                        <li>• <b>Concierge Form Integration</b></li>
+                        <li>• Masonry Gallery Layout</li>
+                        <li>• "UK Trained" Trust Badge</li>
+                    </ul>
+                    <button class="w-full bg-glam-charcoal text-white py-3 text-xs uppercase tracking-luxury hover:bg-glam-rose transition">Start Your Studio</button>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="border border-white/10 p-8 hover:border-glam-rose/50 transition duration-500 group">
+                    <h3 class="font-cinzel text-xl text-gray-400 group-hover:text-white transition">Global Brand</h3>
+                    <div class="mt-4 mb-6">
+                        <span class="text-2xl font-montserrat text-white">₹14,999</span>
+                        <span class="text-sm text-gray-500 line-through ml-2">₹45,000</span>
+                    </div>
+                    <ul class="space-y-4 text-sm text-gray-400 font-light mb-8">
+                        <li>• Full Multi-page Website</li>
+                        <li>• Blog/Tips Section</li>
+                        <li>• Custom Domain Name</li>
+                        <li>• SEO Ranking Setup</li>
+                    </ul>
+                    <button class="text-xs uppercase tracking-widest border-b border-white/30 pb-1 hover:text-glam-rose hover:border-glam-rose transition">Select Global</button>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-xs text-gray-500">
+                    <i class="fas fa-lock mr-2"></i> Only 3 development slots remaining for this "UK Design" batch.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 bg-white text-center border-t border-gray-100">
+        <h2 class="font-cinzel text-2xl text-glam-charcoal mb-4">GLAM STORIES</h2>
+        <div class="flex justify-center gap-6 text-gray-400 mb-8">
+            <i class="fab fa-instagram hover:text-glam-rose transition cursor-pointer"></i>
+            <i class="fab fa-facebook-f hover:text-glam-rose transition cursor-pointer"></i>
+            <i class="fab fa-pinterest-p hover:text-glam-rose transition cursor-pointer"></i>
+        </div>
+        <p class="text-[10px] uppercase tracking-widest text-gray-400">
+            Concept by Jetweb Labs for Gauri Batra.
+        </p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Reveal on Scroll Logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal-on-scroll");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+
+        // Navbar Float Logic
+        window.addEventListener("scroll", function() {
+            var nav = document.getElementById("navbar");
+            if (window.scrollY > 50) {
+                nav.classList.add("shadow-sm", "py-2");
+                nav.classList.remove("py-4");
+            } else {
+                nav.classList.remove("shadow-sm", "py-2");
+                nav.classList.add("py-4");
+            }
+        });
+
+        // Simulated Concierge
+        function simulateConcierge() {
+            const form = document.getElementById('concierge-form');
+            const success = document.getElementById('concierge-success');
+            
+            form.style.opacity = '0';
+            setTimeout(() => {
+                form.style.display = 'none';
+                success.classList.remove('hidden');
+            }, 500);
+        }
+
+        // Countdown Timer
+        // Set a 4 hour timer for FOMO
+        let time = 4 * 60 * 60 + 12 * 60 + 33; 
+        const countdownEl = document.getElementById('countdown');
+        
+        setInterval(() => {
+            const hours = Math.floor(time / 3600);
+            let minutes = Math.floor((time % 3600) / 60);
+            let seconds = time % 60;
+            
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            
+            countdownEl.innerHTML = `0${hours} : ${minutes} : ${seconds}`;
+            time--;
+        }, 1000);
+    </script>
+</body>
+</html>
